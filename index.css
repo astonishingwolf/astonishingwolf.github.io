@@ -2,6 +2,8 @@
 /* ----- Basic Setup ----- */
 /* --------------------------------------- */
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
 @font-face {
     font-family: 'Hk Grotesk';
     font-style: normal;
@@ -23,35 +25,46 @@
 }
 
 :root {
-    --font-size-small: 1.8rem;
-    --font-size-normal: 2.2rem;
-    --font-size-medium: 2.8rem;
-    --font-size-medium-1: 3.6rem;
-    --font-size-large: 5.5rem;
-    --font-size-huge: 7.5rem;
-    --font-stack: 'Hk Grotesk', sans-serif;
+    --font-size-small: 1.6rem;
+    --font-size-normal: 2.0rem;
+    --font-size-medium: 2.4rem;
+    --font-size-medium-1: 3.2rem;
+    --font-size-large: 4.8rem;
+    --font-size-huge: 6.5rem;
+    --font-stack: 'Inter', 'Hk Grotesk', sans-serif;
+    --font-heading: 'Poppins', 'Jost', sans-serif;
 
-    --line-height-normal: 1.7;
-    --line-height-small: 1.2;
+    --line-height-normal: 1.6;
+    --line-height-small: 1.3;
 
-    --black: rgb(65, 57, 57);
-    --pink: #ff3258;
-    --white: #f0e9f2;
-    --white-1: #e5e5e6da;
+    /* Light theme colors */
+    --primary-bg: #ffffff;
+    --secondary-bg: #f8fafc;
+    --accent-bg: #f1f5f9;
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --accent-color: #3b82f6;
+    --accent-hover: #2563eb;
+    --border-color: #e2e8f0;
+    --shadow-light: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    --shadow-medium: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-large: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 
-
-    --container-max-width: 1180px;
+    --container-max-width: 1200px;
     --container-normal-width: 800px;
     --container-medium-width: 700px; 
     --container-small-width: 500px;
 
-    --gutter-huge: 12rem;
-    --gutter-medium: 6rem;
+    --gutter-huge: 10rem;
+    --gutter-medium: 5rem;
     --gutter-normal: 3rem;
-    --gutter-small-1: 2.5rem;
-    --gutter-small: 2rem;
+    --gutter-small-1: 2rem;
+    --gutter-small: 1.5rem;
 
-    --border-light: 1px solid rgb(36, 35, 35);
+    --border-light: 1px solid var(--border-color);
+    --border-radius: 8px;
+    --border-radius-large: 12px;
 }
 
 html {
@@ -70,10 +83,11 @@ body {
     font-size: var(--font-size-small);
     font-family: var(--font-stack);
     font-weight: 400;
-    color: var(--white-1);
+    color: var(--text-primary);
     line-height: var(--line-height-normal);
-    background: var(--black);
+    background: var(--primary-bg);
     overflow-x: hidden;
+    transition: all 0.3s ease;
 }
 
 .row {
@@ -108,11 +122,25 @@ body {
 section {
     padding: var(--gutter-huge) 0;
     border-bottom: var(--border-light);
+    background: var(--primary-bg);
+    transition: all 0.3s ease;
+}
+
+section:nth-child(even) {
+    background: var(--secondary-bg);
 }
 
 img {
-    object-fit: contain;
+    object-fit: cover;
     max-width: 100%;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+    transition: all 0.3s ease;
+}
+
+img:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
 }
 
 /* --------------------------------------- */
@@ -122,10 +150,11 @@ img {
 h1,
 h2,
 h3 {
-    font-family: 'Jost', sans-serif;
-    font-weight: 400;
+    font-family: var(--font-heading);
+    font-weight: 600;
     line-height: var(--line-height-small);
-    color: var(--white);
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
 }
 
 .heading-primary {
@@ -148,10 +177,11 @@ h2 {
 h2::after {
     content: '';
     display: block;
-    height: 2px;
-    width: 10rem;
-    background: var(--pink);
+    height: 3px;
+    width: 8rem;
+    background: linear-gradient(90deg, var(--accent-color), var(--accent-hover));
     margin: var(--gutter-small) 0;
+    border-radius: 2px;
 }
 
 h3 {
@@ -188,11 +218,12 @@ p {
 /* --------------------------------------- */
 
 a {
-    color: var(--white);
-    font-weight: 400;
-    font-family: 'Jost', sans-serif;
-    transition: all .2s;
+    color: var(--accent-color);
+    font-weight: 500;
+    font-family: var(--font-stack);
+    transition: all 0.3s ease;
     outline: 2px solid transparent;
+    text-decoration: none;
 }
 
 ::-moz-focus-inner {
@@ -210,17 +241,21 @@ body:not(.user-is-tabbing) a:focus {
 }
 
 .link:hover {
-    color: var(--pink);
+    color: var(--accent-hover);
 }
 
 .btn {
     position: relative;
     display: inline-block;
-    padding: 1rem 4.2rem;
+    padding: 1.2rem 3rem;
     text-decoration: none;
-    color: inherit;
-    border: 1px solid  var(--pink);
-    font-weight: 400;
+    color: var(--accent-color);
+    border: 2px solid var(--accent-color);
+    font-weight: 500;
+    border-radius: var(--border-radius);
+    background: transparent;
+    transition: all 0.3s ease;
+    font-family: var(--font-stack);
 }
 
 .btn:focus {
@@ -234,21 +269,30 @@ body:not(.user-is-tabbing) a:focus {
     top: 0;
     left: 0;
     right: 100%;
-    background: var(--white);
+    background: var(--accent-color);
     height: 100%;
     z-index: -1;
-    transition: all 0.2s cubic-bezier(1, 0.68, 0.16, 0.9);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: var(--border-radius);
 }
 
 .btn:hover::after,
 .btn:focus::after {
     right: 0;
-    background: var(--pink);
+    background: var(--accent-color);
+}
+
+.btn:hover,
+.btn:focus {
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-medium);
 }
 
 .btn--pink {
-    background: var(--pink);
-    transition: all 0.2s;
+    background: var(--accent-color);
+    color: white;
+    transition: all 0.3s ease;
 }
 
 .btn--pink::after {
@@ -257,29 +301,32 @@ body:not(.user-is-tabbing) a:focus {
 
 .btn--pink:hover,
 .btn--pink:focus {
-    background: transparent;
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-medium);
 }
 
 .link__text {
     position: relative;
     display: inline-block;
-    padding: .6rem;
-    color: inherit;
+    padding: 0.5rem 0;
+    color: var(--accent-color);
     text-decoration: none;
-    border-bottom: 1px solid var(--pink);
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
 }
 
 .link__text::after {
     content: '';
     display: block;
     position: absolute;
-    top: 0;
+    bottom: 0;
     left: 0;
     right: 100%;
-    background: var(--white);
-    height: 100%;
+    background: var(--accent-color);
+    height: 2px;
     z-index: -1;
-    transition: all 0.2s cubic-bezier(1, 0.68, 0.16, 0.9);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .link__text:focus {
@@ -289,7 +336,12 @@ body:not(.user-is-tabbing) a:focus {
 .link__text:hover::after,
 .link__text:focus:after {
     right: 0;
-    background: var(--pink);
+    background: var(--accent-color);
+}
+
+.link__text:hover,
+.link__text:focus {
+    color: var(--accent-hover);
 }
 
 .link__text span {
@@ -308,11 +360,18 @@ body:not(.user-is-tabbing) a:focus {
     align-items: center;
     height: 5.5rem;
     width: 5.5rem;
-    background-color: var(--pink);
+    background-color: var(--accent-color);
     border-radius: 50%;
     z-index: 10;
     visibility: hidden;
-    transition: all .4s;
+    transition: all 0.4s ease;
+    box-shadow: var(--shadow-medium);
+}
+
+.back-to-top:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-large);
 }
 
 .back-to-top__image {
@@ -384,19 +443,19 @@ body:not(.user-is-tabbing) a:focus {
     left: 0;
     right: 100%;
     display: inline-block;
-    height: 1rem;
-    background: var(--white);
-    transition: all 0.25s cubic-bezier(1, 0.68, 0.16, 0.9);
+    height: 2px;
+    background: var(--accent-color);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .nav__link:hover {
-    color: var(--pink);
+    color: var(--accent-color);
 }
 
 .nav__link:hover::after {
     right: 0;
     height: 2px;
-    background: var(--pink);
+    background: var(--accent-color);
 }
 
 /* --------------------------------------- */
@@ -404,13 +463,26 @@ body:not(.user-is-tabbing) a:focus {
 /* --------------------------------------- */
 
 .header {
-    background: linear-gradient(rgba(0,0,0, .1), rgba(0,0,0, .4)), 
-        url('./images/header.jpg');
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(147, 197, 253, 0.1)), 
+        linear-gradient(45deg, #f8fafc 0%, #e2e8f0 100%);
     height: 100vh;
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
     font-size: var(--font-size-normal);
+    position: relative;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('./images/header.jpg') center/cover;
+    opacity: 0.1;
+    z-index: -1;
 }
 
 .header__text {
@@ -422,8 +494,11 @@ body:not(.user-is-tabbing) a:focus {
 .header__text p {
     margin: 1.5rem 0 3.5rem;
     max-width: var(--container-medium-width);
-    font-family: 'Jost', sans-serif;
+    font-family: var(--font-stack);
     font-size: var(--font-size-medium);
+    color: var(--text-secondary);
+    font-weight: 400;
+    line-height: 1.7;
 }
 
 @media(max-width: 500px) {
@@ -443,6 +518,17 @@ body:not(.user-is-tabbing) a:focus {
 .work__box {
     display: flex;
     align-items: center;
+    background: var(--primary-bg);
+    border-radius: var(--border-radius-large);
+    padding: var(--gutter-normal);
+    box-shadow: var(--shadow-light);
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.work__box:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-large);
 }
 
 @media(max-width: 900px) {
@@ -469,6 +555,17 @@ body:not(.user-is-tabbing) a:focus {
 
 .work__text {
     flex: 0 0 30%;
+    padding-right: var(--gutter-normal);
+}
+
+.work__text h3 {
+    color: var(--text-primary);
+    margin-bottom: var(--gutter-small);
+}
+
+.work__text p {
+    color: var(--text-secondary);
+    line-height: 1.6;
 }
 
 .work__list {
@@ -481,15 +578,30 @@ body:not(.user-is-tabbing) a:focus {
     display: block;
     height: 3rem;
     margin-left: var(--gutter-normal);
-    transition: all .3s;
+    transition: all 0.3s ease;
+    filter: brightness(0) saturate(100%) invert(27%) sepia(51%) saturate(2878%) hue-rotate(346deg) brightness(104%) contrast(97%);
 }
 
 .work__code:hover {
-    transform: scale(1.2);
+    transform: scale(1.1);
+    filter: brightness(0) saturate(100%) invert(27%) sepia(51%) saturate(2878%) hue-rotate(346deg) brightness(104%) contrast(97%) drop-shadow(0 0 8px rgba(59, 130, 246, 0.3));
 }
 
 .work__image-box {
     margin-bottom: var(--gutter-normal);
+    overflow: hidden;
+    border-radius: var(--border-radius);
+}
+
+.work__image-box img,
+.work__image-box iframe {
+    border-radius: var(--border-radius);
+    transition: all 0.3s ease;
+}
+
+.work__image-box:hover img,
+.work__image-box:hover iframe {
+    transform: scale(1.02);
 }
 
 @media(min-width: 901px) {
@@ -539,6 +651,10 @@ body:not(.user-is-tabbing) a:focus {
     display: flex;
     flex-direction: row-reverse;
     align-items: center;
+    background: var(--accent-bg);
+    border-radius: var(--border-radius-large);
+    padding: var(--gutter-medium);
+    box-shadow: var(--shadow-light);
 }
 
 @media(max-width: 900px) {
@@ -550,6 +666,18 @@ body:not(.user-is-tabbing) a:focus {
 
 .about__photo-container {
     margin-bottom: var(--gutter-normal);
+    overflow: hidden;
+    border-radius: var(--border-radius-large);
+    box-shadow: var(--shadow-medium);
+}
+
+.about__photo {
+    border-radius: var(--border-radius-large);
+    transition: all 0.3s ease;
+}
+
+.about__photo:hover {
+    transform: scale(1.05);
 }
 
 @media(min-width: 901px) {
@@ -569,6 +697,17 @@ body:not(.user-is-tabbing) a:focus {
 
 .contact__info {
     max-width: var(--container-medium-width);
+    background: var(--accent-bg);
+    padding: var(--gutter-medium);
+    border-radius: var(--border-radius-large);
+    box-shadow: var(--shadow-light);
+    text-align: center;
+}
+
+.contact__info p {
+    color: var(--text-secondary);
+    margin-bottom: var(--gutter-normal);
+    font-size: var(--font-size-normal);
 }
 
 /* --------------------------------------- */
@@ -578,6 +717,13 @@ body:not(.user-is-tabbing) a:focus {
 .footer {
     text-align: center;
     padding: var(--gutter-medium) 0 var(--gutter-normal);
+    background: var(--secondary-bg);
+    border-top: var(--border-light);
+}
+
+.footer p {
+    color: var(--text-muted);
+    font-size: var(--font-size-small);
 }
 
 .footer__social-links {
@@ -593,6 +739,13 @@ body:not(.user-is-tabbing) a:focus {
 
 .footer__social-image {
     height: 4rem;
+    transition: all 0.3s ease;
+    filter: brightness(0) saturate(100%) invert(27%) sepia(51%) saturate(2878%) hue-rotate(346deg) brightness(104%) contrast(97%);
+}
+
+.footer__social-image:hover {
+    transform: scale(1.1);
+    filter: brightness(0) saturate(100%) invert(27%) sepia(51%) saturate(2878%) hue-rotate(346deg) brightness(104%) contrast(97%) drop-shadow(0 0 8px rgba(59, 130, 246, 0.3));
 }
 
 .footer__github-buttons {
